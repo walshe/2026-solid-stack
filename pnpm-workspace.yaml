@@ -1,0 +1,5 @@
+# tweaked-stack/ is deliberately excluded — it's a placeholder for a future
+# architectural variant, not part of this stack's workspace (see tweaked-stack/README.md)
+packages:
+  - "apps/*"
+  - "packages/*"
