@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build outputs
+.next/
+dist/
+build/
+.turbo/
+.expo/
+.expo-shared/
+
+# env files
+.env
+.env.*
+!.env.example
+
+# local-only Claude Code settings (per-developer, not shared)
+.claude/settings.local.json
+
+# OS
+.DS_Store
+
+# logs
+*.log
