@@ -1,4 +1,6 @@
-> **This document is the project's architecture decision log.** It doubles as the root `claude.md` referenced by every future task. Read it before starting any new task. When a new architectural decision is made, add it here (What / Why / How) before or alongside the code that implements it — this file should never fall behind the actual architecture.
+> **This is the project's canonical, continuously-updated architecture decision log.** Read it before starting any new task. When a new architectural decision is made, append it here (What / Why / How) — this file should never fall behind the actual architecture.
+>
+> **OpenSpec changes**: a new change's `design.md` should reference this file for existing context rather than re-describing it, and should only capture decisions new to that change. `design.md` files are point-in-time snapshots scoped to their change (see `openspec/changes/*/design.md`) — they are not updated after implementation and are not a substitute for this file. Once a change lands, port any new decision from its `design.md` into this file as a new numbered entry below. OpenSpec itself has no built-in awareness of this file; the convention only holds if it's followed deliberately.
 
 ## Context
 
@@ -124,3 +126,4 @@ Rollback: since no prior state exists, "rollback" is simply not merging/revertin
 - Connection pooling strategy for the server-side `supabase-js` client under concurrent load (Supabase's connection pooler / PgBouncer) — not addressed in this scaffold.
 - Whether/when `tweaked-stack/` moves from placeholder to actual implementation.
 - EAS build credentials and app-store-specific mobile configuration are not set up in this change.
+- **Future direction, deliberately deferred**: `apps/web` and `apps/mobile` currently duplicate feature logic (see `notifications`) because each app's own data-fetching/token-forwarding code was written independently. The intended fix, once a second real feature exists, is a shared logic/hooks package (e.g. `packages/features`) exporting data hooks + the Zod schemas already in `packages/contracts` — shared data/validation/auth-contract logic only, never screens, navigation, or presentation, so web and mobile stay free to diverge in flow/UX. Not building this yet: with only one example (`notifications`), the right shape of a shared hook (loading/error state, optimistic updates, Realtime or not) isn't known — one data point is premature-abstraction risk, not evidence. Revisit when a second feature lands.

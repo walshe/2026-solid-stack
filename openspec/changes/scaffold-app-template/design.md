@@ -1,4 +1,4 @@
-> **This document is the project's architecture decision log.** It doubles as the root `claude.md` referenced by every future task. Read it before starting any new task. When a new architectural decision is made, add it here (What / Why / How) before or alongside the code that implements it — this file should never fall behind the actual architecture.
+> **Historical snapshot.** This was the design proposal for the `scaffold-app-template` change, captured at proposal time and implemented as-is. It is not updated after implementation. The project's canonical, continuously-updated architecture record is root [`claude.md`](../../../claude.md) — always defer to it for current state; this file only reflects the reasoning as it stood when the change was proposed.
 
 ## Context
 
