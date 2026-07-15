@@ -1,4 +1,4 @@
-> **This document is the project's architecture decision log.** It doubles as the root `claude.md` referenced by every future task. Read it before starting any new task. When a new architectural decision is made, add it here (What / Why / How) before or alongside the code that implements it — this file should never fall behind the actual architecture.
+> **Historical snapshot.** This was the design proposal for the `scaffold-app-template` change, captured at proposal time and implemented as-is. It is not updated after implementation. The project's canonical, continuously-updated architecture record is root [`claude.md`](../../../claude.md) — always defer to it for current state; this file only reflects the reasoning as it stood when the change was proposed.
 
 ## Context
 
@@ -87,6 +87,7 @@ Greenfield project. No code or git history exists yet. The goal is a SOLID, end-
 ### 11. `tweaked-stack/` placeholder
 **What:** An empty top-level folder with a short README stating its future purpose: a variant that drops Supabase RLS (Decision 3) in favor of authorization enforced entirely in application code.
 **Why:** Keeps the future experiment from colliding with or complicating this stack's decisions, without losing the intent to eventually build it.
+**How:** Folder + README only, no code, in this change.
 
 ### 12. Code commenting convention
 **What:** Every file across `apps/web`, `apps/api`, `apps/mobile`, and `packages/contracts` SHALL carry concise, non-verbose comments sufficient for a developer unfamiliar with that part of the stack (frontend or backend) to understand what a file/module/function is doing without reading implementation line-by-line.
@@ -96,7 +97,6 @@ Greenfield project. No code or git history exists yet. The goal is a SOLID, end-
 - Inline comments only where intent isn't obvious from naming (e.g. why a repository wraps a query in a specific way, why a middleware order matters, why an RLS-dependent code path exists).
 - No comment blocks that just narrate what the next line of code already says.
 - Applies to boilerplate generated in this change too — scaffolded files should model the convention from the start, not have it retrofitted later.
-**How:** Folder + README only, no code, in this change.
 
 ## Risks / Trade-offs
 
